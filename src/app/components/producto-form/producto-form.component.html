@@ -1,0 +1,47 @@
+<div class="container">
+    <h2>{{ isEditing ? 'Editar Producto' : 'Nuevo Producto' }}</h2>
+
+    <div *ngIf="loading" class="loading">
+        Cargando...
+    </div>
+
+    <div *ngIf="error" class="error">
+        {{ error }}
+    </div>
+
+    <div *ngIf="!loading" class="form-container">
+        <form (ngSubmit)="saveProducto()">
+            <div class="form-group">
+                <label for="name">Nombre:</label>
+                <input type="text" id="name" name="name" [(ngModel)]="producto.name" required class="form-control">
+            </div>
+
+            <div class="form-group">
+                <label for="precio">Precio:</label>
+                <input type="number" id="precio" name="precio" [(ngModel)]="producto.precio" required min="0" step="0.01"
+                    class="form-control">
+            </div>
+
+            <div class="form-group">
+                <label for="sku">SKU:</label>
+                <input type="text" id="sku" name="sku" [(ngModel)]="producto.sku" required class="form-control">
+            </div>
+
+            <div class="form-group">
+                <label for="cantidad">Cantidad (opcional):</label>
+                <input type="number" id="cantidad" name="cantidad" [(ngModel)]="producto.cantidad" min="0"
+                    class="form-control" placeholder="Deje en blanco o 0 si no hay cantidad">
+                <small class="form-text">Si especifica una cantidad, se creará/actualizará el inventario del producto</small>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary" [disabled]="loading">
+                    {{ isEditing ? 'Actualizar' : 'Guardar' }}
+                </button>
+                <button type="button" (click)="cancel()" class="btn btn-secondary">
+                    Cancelar
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

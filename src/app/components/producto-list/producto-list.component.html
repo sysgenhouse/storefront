@@ -1,0 +1,50 @@
+<div class="container">
+    <h2>Lista de Productos</h2>
+
+    <div class="actions">
+        <a routerLink="/productos/nuevo" class="btn btn-primary">Nuevo Producto</a>
+        <button (click)="loadProductos()" class="btn btn-secondary">Recargar</button>
+    </div>
+
+    <div *ngIf="loading" class="loading">
+        Cargando productos...
+    </div>
+
+    <div *ngIf="error" class="error">
+        {{ error }}
+    </div>
+
+    <div *ngIf="!loading && !error" class="producto-grid">
+        <div *ngIf="productos.length === 0" class="no-data">
+            No hay productos disponibles.
+        </div>
+
+        <div *ngFor="let producto of productos" class="producto-card">
+            <div class="producto-header">
+                <h3>{{ producto.name }}</h3>
+                <span class="sku">SKU: {{ producto.sku }}</span>
+            </div>
+
+            <div class="producto-body">
+                <p class="price">${{ producto.precio | number:'1.2-2' }}</p>
+                <div class="stock-info">
+                    <span class="stock-label">Stock:</span>
+                    <span *ngIf="producto.tieneInventario && producto.cantidadDisponible !== null" class="stock-value"
+                          [class.stock-low]="producto.cantidadDisponible! <= 5"
+                          [class.stock-out]="producto.cantidadDisponible! === 0">
+                        {{ producto.cantidadDisponible }} unidades
+                    </span>
+                    <span *ngIf="!producto.tieneInventario" class="stock-no-data">
+                        Sin registro de inventario
+                    </span>
+                </div>
+            </div>
+
+            <div class="producto-actions">
+                <a [routerLink]="['/productos', producto.id]" class="btn btn-info">Ver Detalles</a>
+                <a [routerLink]="['/productos', producto.id, 'editar']" class="btn btn-warning">Editar</a>
+                <button (click)="deleteProducto(producto.id)" class="btn btn-danger">Eliminar</button>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,106 @@
+<div class="container">
+    <div class="back-link">
+        <a routerLink="/productos" class="btn btn-secondary">← Volver a la lista</a>
+    </div>
+
+    <div *ngIf="loading" class="loading">
+        Cargando detalles del producto...
+    </div>
+
+    <div *ngIf="error" class="error">
+        {{ error }}
+    </div>
+
+    <div *ngIf="!loading && !error && producto" class="producto-detail">
+        <div class="producto-header">
+            <h2>{{ producto.name }}</h2>
+            <span class="sku">SKU: {{ producto.sku }}</span>
+        </div>
+
+        <div class="producto-info">
+            <div class="info-card">
+                <h3>Información del Producto</h3>
+                <div class="info-row">
+                    <span class="label">ID:</span>
+                    <span class="value">{{ producto.id }}</span>
+                </div>
+                <div class="info-row">
+                    <span class="label">Nombre:</span>
+                    <span class="value">{{ producto.name }}</span>
+                </div>
+                <div class="info-row">
+                    <span class="label">SKU:</span>
+                    <span class="value">{{ producto.sku }}</span>
+                </div>
+                <div class="info-row price-row">
+                    <span class="label">Precio:</span>
+                    <span class="value price">${{ producto.precio | number:'1.2-2' }}</span>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <h3>Información de Inventario</h3>
+                <div class="stock-status">
+                    <span class="label">Estado del stock:</span>
+                    <span class="stock-badge {{ getStockStatus().class }}">
+                        {{ getStockStatus().text }}
+                    </span>
+                </div>
+                
+                <div *ngIf="tieneInventario && inventario" class="inventory-details">
+                    <div class="info-row">
+                        <span class="label">ID Inventario:</span>
+                        <span class="value">{{ inventario.inventario.id }}</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="label">Cantidad disponible:</span>
+                        <span class="value">{{ inventario.inventario.cantidad }}</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="label">Ubicación:</span>
+                        <span class="value">{{ inventario.inventario.ubicacion }}</span>
+                    </div>
+                </div>
+                
+                <div *ngIf="!tieneInventario" class="no-inventory-message">
+                    <p>Este producto no tiene registro de inventario.</p>
+                    <p>Puede agregar cantidad desde la opción de edición del producto.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="compra-section">
+            <h3>Realizar Compra</h3>
+            <div class="compra-form">
+                <div class="form-group">
+                    <label for="cantidad">Cantidad:</label>
+                    <input type="number" id="cantidad" [(ngModel)]="cantidadCompra" min="1"
+                        [max]="inventario?.inventario?.cantidad || 1"
+                        [disabled]="!puedeComprar()"
+                        class="form-control">
+                    <small *ngIf="!puedeComprar()" class="form-text text-muted">
+                        {{ !tieneInventario ? 'No se puede comprar: el producto no tiene inventario registrado.' : 'No se puede comprar: no hay unidades disponibles.' }}
+                    </small>
+                </div>
+                <div class="compra-actions">
+                    <button (click)="verificarDisponibilidad()"
+                            class="btn btn-info"
+                            [disabled]="!puedeComprar()">
+                        Verificar Disponibilidad
+                    </button>
+                    <button (click)="comprar()"
+                            class="btn btn-success"
+                            [disabled]="!puedeComprar()">
+                        Comprar
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="actions">
+            <a [routerLink]="['/productos', producto.id, 'editar']" class="btn btn-warning">
+                Editar Producto
+            </a>
+        </div>
+    </div>
+</div>

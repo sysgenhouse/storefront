@@ -1,0 +1,120 @@
+<div class="container">
+    <h2>Gestión de Inventario</h2>
+
+    <div class="actions">
+        <a routerLink="/productos" class="btn btn-secondary">Ver Productos</a>
+        <button (click)="loadInventarios()" class="btn btn-primary">Recargar Inventario</button>
+    </div>
+
+    <div *ngIf="loading" class="loading">
+        Cargando inventario...
+    </div>
+
+    <div *ngIf="error" class="error">
+        {{ error }}
+    </div>
+
+    <!-- Formulario para actualizar cantidad -->
+    <div class="update-form">
+        <h3>Actualizar Cantidad de Inventario</h3>
+        <div class="form-row">
+            <div class="form-group">
+                <label for="producto">Producto:</label>
+                <select id="producto" [(ngModel)]="productoIdSeleccionado" class="form-control">
+                    <option value="">Seleccione un producto</option>
+                    <option *ngFor="let producto of productos" [value]="producto.id">
+                        {{ producto.name }} ({{ producto.sku }})
+                    </option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="cantidad">Nueva Cantidad:</label>
+                <input type="number" id="cantidad" [(ngModel)]="nuevaCantidad" min="0" class="form-control">
+            </div>
+            <div class="form-group">
+                <button (click)="actualizarCantidad()" class="btn btn-success">Actualizar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lista de inventarios -->
+    <div *ngIf="!loading && !error" class="inventario-list">
+        <h3>Estado Actual del Inventario</h3>
+
+        <div *ngIf="inventarios.length === 0 && productosSinInventario.length === 0" class="no-data">
+            No hay productos disponibles en el sistema.
+        </div>
+
+        <!-- Productos con inventario -->
+        <div *ngIf="inventarios.length > 0" class="inventario-section">
+            <h4>Productos con Inventario</h4>
+            <div class="inventario-grid">
+                <div *ngFor="let inv of inventarios" class="inventario-card">
+                    <div class="inventario-header">
+                        <h4>{{ getProductoNombre(inv.inventario.productoId) }}</h4>
+                        <span class="producto-id">ID: {{ inv.inventario.productoId }}</span>
+                    </div>
+
+                    <div class="inventario-body">
+                        <div class="info-row">
+                            <span class="label">Cantidad:</span>
+                            <span class="value stock-badge"
+                                  [class.stock-low]="inv.inventario.cantidad <= 5"
+                                  [class.stock-out]="inv.inventario.cantidad === 0">
+                                {{ inv.inventario.cantidad }} unidades
+                            </span>
+                        </div>
+                        <div class="info-row">
+                            <span class="label">Ubicación:</span>
+                            <span class="value">{{ inv.inventario.ubicacion }}</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="label">ID Inventario:</span>
+                            <span class="value">{{ inv.inventario.id }}</span>
+                        </div>
+                    </div>
+
+                    <div class="inventario-actions">
+                        <a [routerLink]="['/productos', inv.inventario.productoId]" class="btn btn-info">
+                            Ver Producto
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Productos sin inventario -->
+        <div *ngIf="productosSinInventario.length > 0" class="sin-inventario-section">
+            <h4>Productos sin Inventario</h4>
+            <div class="sin-inventario-grid">
+                <div *ngFor="let producto of productosSinInventario" class="producto-card">
+                    <div class="producto-header">
+                        <h4>{{ producto.name }}</h4>
+                        <span class="producto-id">ID: {{ producto.id }}</span>
+                        <span class="sku">SKU: {{ producto.sku }}</span>
+                    </div>
+
+                    <div class="producto-body">
+                        <div class="info-row">
+                            <span class="label">Precio:</span>
+                            <span class="value">${{ producto.precio | number:'1.2-2' }}</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="label">Estado:</span>
+                            <span class="value no-stock-badge">Sin inventario</span>
+                        </div>
+                    </div>
+
+                    <div class="producto-actions">
+                        <button (click)="crearInventarioParaProducto(producto.id)" class="btn btn-success">
+                            Agregar Inventario
+                        </button>
+                        <a [routerLink]="['/productos', producto.id]" class="btn btn-info">
+                            Ver Producto
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

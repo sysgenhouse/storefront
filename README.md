@@ -1,59 +1,94 @@
-# Storefront
+# StoreFront
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.3.9.
+Aplicación web Angular para la gestión de productos e inventario.
 
-## Development server
+## Características
 
-To start a local development server, run:
+- Listado de productos
+- Creación y edición de productos
+- Visualización de detalles de productos
+- Gestión de inventario
+- Procesamiento de compras
+- Verificación de disponibilidad de stock
+
+## Tecnologías
+
+- Angular 20
+- TypeScript
+- HTML5
+- CSS3
+- RxJS
+
+## Estructura del Proyecto
+
+```
+src/
+├── app/
+│   ├── components/
+│   │   ├── producto-form/
+│   │   ├── producto-list/
+│   │   ├── producto-detail/
+│   │   └── inventario-gestion/
+│   ├── models/
+│   │   ├── producto.model.ts
+│   │   └── inventario.model.ts
+│   ├── services/
+│   │   ├── producto.service.ts
+│   │   └── inventario.service.ts
+│   ├── app.config.ts
+│   ├── app.routes.ts
+│   ├── app.ts
+│   ├── app.html
+│   └── app.css
+├── index.html
+└── styles.css
+```
+
+## Instalación
+
+1. Clonar el repositorio
+2. Instalar dependencias con `npm install`
+3. Ejecutar la aplicación con `ng serve`
+
+## Configuración del Backend
+
+La aplicación está configurada para conectarse a las APIs del backend en las siguientes URLs:
+
+- API de Productos: `http://localhost:8080/api/productos`
+- API de Inventario: `http://localhost:8080/api/inventarios`
+
+## Uso
+
+### Productos
+
+- **Listar productos**: Navegar a `/productos`
+- **Crear producto**: Navegar a `/productos/nuevo`
+- **Editar producto**: Navegar a `/productos/:id/editar`
+- **Ver detalles**: Navegar a `/productos/:id`
+
+### Inventario
+
+- **Gestionar inventario**: Navegar a `/inventario`
+- **Actualizar cantidad**: Seleccionar un producto y especificar la nueva cantidad
+- **Verificar disponibilidad**: En la vista de detalles de producto, verificar si hay stock suficiente
+
+## Desarrollo
+
+Para ejecutar la aplicación en modo desarrollo:
 
 ```bash
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
+Para construir la aplicación para producción:
 
 ```bash
 ng build
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## Pruebas
 
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+Para ejecutar las pruebas unitarias:
 
 ```bash
 ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
